@@ -57,7 +57,7 @@ La idea de esta app es que permita a las asociaciones publicar eventos (recogida
 
 2. **Entrar a la carpeta**
    ```bash
-   cd prototipo-app-react
+   cd adiuvare-app
 
 3. **Instalar las dependencias**
    ```bash
