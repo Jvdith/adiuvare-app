@@ -1,59 +1,79 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { articulosAyuda } from '../data/ayudaData';
 
 export default function Help() {
   const navigate = useNavigate();
+  const [busqueda, setBusqueda] = useState('');
+  const [seleccionado, setSeleccionado] = useState(articulosAyuda[0]);
+
+  
+  const filtrados = articulosAyuda.filter(a => 
+    a.titulo.toLowerCase().includes(busqueda.toLowerCase()) || 
+    a.contenido.toLowerCase().includes(busqueda.toLowerCase())
+  );
+
+ 
+  const categorias = [...new Set(articulosAyuda.map(a => a.categoria))];
 
   return (
-    
-      <div className="page-content">
-        <button className="header-back" onClick={() => navigate(-1)}>←</button>
+    <div className="page-content">
+      <button className="header-back" onClick={() => navigate(-1)}>←</button>
+      <h2 style={{ textAlign: 'center', fontSize: '20px', marginBottom: '20px' }}>Centro de Ayuda</h2>
 
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <h2>Ayuda y Contacto</h2>
-          <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginTop: '5px' }}>
-            ¿En qué podemos ayudarte?
-          </p>
-        </div>
+      
+      <img 
+        src="src/assets/help.jpg"
+        alt="Ayuda Adiuvare" 
+        style={{ width: '100%', height: '160px', objectFit: 'cover', borderRadius: '12px', marginBottom: '20px' }}
+      />
 
-        <h3 style={{ fontSize: '16px', marginBottom: '15px' }}>Preguntas Frecuentes</h3>
+     
+      <input 
+        type="text" 
+        placeholder="Buscar en la ayuda..." 
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+        style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--border-color)', marginBottom: '20px' }}
+      />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '30px' }}>
-          <details style={{ backgroundColor: 'var(--input-bg)', padding: '15px', borderRadius: '12px', cursor: 'pointer' }}>
-            <summary style={{ fontWeight: '600', fontSize: '14px', color: 'var(--text-color)' }}>
-              ¿Cómo me apunto a un evento?
-            </summary>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '10px', lineHeight: '1.5' }}>
-              Ve a la pantalla de Inicio, busca el evento que te interese y pulsa en "Apuntarme +". Rellena tus datos y confirma la asistencia.
-            </p>
-          </details>
-
-          <details style={{ backgroundColor: 'var(--input-bg)', padding: '15px', borderRadius: '12px', cursor: 'pointer' }}>
-            <summary style={{ fontWeight: '600', fontSize: '14px', color: 'var(--text-color)' }}>
-              ¿Puedo cancelar mi inscripción?
-            </summary>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '10px', lineHeight: '1.5' }}>
-              Sí. Desde tu perfil, en el apartado "Mis inscripciones", puedes gestionar y cancelar tu plaza si finalmente no puedes asistir.
-            </p>
-          </details>
-
-          <details style={{ backgroundColor: 'var(--input-bg)', padding: '15px', borderRadius: '12px', cursor: 'pointer' }}>
-            <summary style={{ fontWeight: '600', fontSize: '14px', color: 'var(--text-color)' }}>
-              ¿Cómo funciona el Modo Oscuro?
-            </summary>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '10px', lineHeight: '1.5' }}>
-              Puedes activarlo desde el icono de la luna en el Inicio, o desde el interruptor en tu pantalla de Perfil. La app recordará tu preferencia.
-            </p>
-          </details>
-        </div>
-
+      <div style={{ display: 'flex', gap: '15px', height: '400px' }}>
         
-        <h3 style={{ fontSize: '16px', marginBottom: '15px' }}>Contacto</h3>
-        <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '15px', marginBottom: '30px' }}>
-          <p style={{ fontSize: '14px', marginBottom: '8px' }}>soporte@adiuvare.com</p>
-          <p style={{ fontSize: '14px' }}>+34 600 000 000</p>
+        <div style={{ width: '35%', borderRight: '1px solid var(--border-color)', overflowY: 'auto' }}>
+          {categorias.map(cat => (
+            <div key={cat} style={{ marginBottom: '15px' }}>
+              <h4 style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px' }}>{cat}</h4>
+              {filtrados.filter(a => a.categoria === cat).map(art => (
+                <p 
+                  key={art.id} 
+                  onClick={() => setSeleccionado(art)}
+                  style={{ fontSize: '13px', cursor: 'pointer', color: seleccionado.id === art.id ? 'var(--primary)' : 'var(--text-color)', marginBottom: '5px', fontWeight: seleccionado.id === art.id ? 'bold' : 'normal' }}
+                >
+                  {art.titulo}
+                </p>
+              ))}
+            </div>
+          ))}
         </div>
 
+       
+        <div style={{ width: '65%', paddingLeft: '15px' }}>
+          {seleccionado ? (
+            <>
+              <h3 style={{ fontSize: '16px', marginBottom: '10px' }}>{seleccionado.titulo}</h3>
+              <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.5' }}>{seleccionado.contenido}</p>
+            </>
+          ) : (
+            <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>No se encontraron resultados para tu búsqueda.</p>
+          )}
+        </div>
       </div>
-   
+
+      
+      <div style={{ marginTop: '30px', textAlign: 'center' }}>
+        <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>¿No encuentras lo que buscas?</p>
+        <p style={{ fontSize: '14px', color: 'var(--primary)', fontWeight: 'bold' }}>soporte@adiuvare.com</p>
+      </div>
+    </div>
   );
 }
