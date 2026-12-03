@@ -1,6 +1,6 @@
 const API = 'http://localhost:8080/api';
 
-// ===== CATEGORÍAS =====
+
 export async function getCategorias() {
   const res = await fetch(`${API}/categorias`);
   return res.json();
@@ -15,7 +15,7 @@ export async function createCategoria(nombre) {
   return res.json();
 }
 
-// ===== EVENTOS =====
+
 export async function getEventos() {
   const res = await fetch(`${API}/eventos`);
   return res.json();
@@ -54,7 +54,7 @@ export async function deleteEvento(id) {
   return res.json();
 }
 
-// ===== FAVORITOS =====
+
 export async function getFavoritos(idVoluntario) {
   const res = await fetch(`${API}/favoritos/voluntario/${idVoluntario}`);
   return res.json();
@@ -69,7 +69,7 @@ export async function toggleFavorito(idVoluntario, idEvento) {
   return res.json();
 }
 
-// ===== INSCRIPCIONES =====
+
 export async function getInscripciones(idVoluntario) {
   const res = await fetch(`${API}/inscripciones/voluntario/${idVoluntario}`);
   return res.json();
