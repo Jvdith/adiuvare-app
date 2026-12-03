@@ -23,21 +23,21 @@ La idea de esta app es que permita a las asociaciones publicar eventos (recogida
 
 ---
 
-## Funcionalidades destacadas
+## Funcionalidades
 
-### Lo básico
+### Funciones básicas
 - **Modo claro/oscuro** persistente (guardado en `localStorage`).
 - **Login y Registro** con validación y feedback al usuario (mensajes de error/éxito, y control de correos duplicados).
 - **Home** con buscador, categorías y tarjetas de eventos.
 - **Página 404** personalizada para rutas inexistentes.
 - **Diseño responsive** adaptado a móvil y escritorio.
+- **Centro de Ayuda completo**: Incluye un **buscador en tiempo real**, un índice lateral por categorías y artículos de ayuda estructurados.
+- **Búsqueda y filtrado avanzado**: Buscador por texto con validaciones (mínimo 2 caracteres) y filtros por categoría con "chips" que se pueden quitar individualmente.
 
-### Trabajo extra e innovación (no exigido, pero implementado)
+### Trabajo extra e innovación
 - **Sistema de Roles (Voluntario vs Asociación)**: La app cambia dinámicamente según el rol. Las asociaciones ven un botón para **crear eventos** y solo gestionan sus propios eventos. Los voluntarios pueden buscar eventos, inscribirse y guardarlos en favoritos. La navegación inferior también se adapta (oculta favoritos a las asociaciones).
 - **Creación dinámica de categorías**: Al crear un evento, la asociación puede **crear una nueva categoría** sobre la marcha, que se guarda en la base de datos.
 - **Configuración del perfil**: El usuario puede cambiar su nombre, correo y **subir una foto de perfil** (guardada en la base de datos a través del backend).
-- **Centro de Ayuda completo**: Incluye un **buscador en tiempo real**, un índice lateral por categorías y artículos de ayuda estructurados.
-- **Búsqueda y filtrado avanzado**: Buscador por texto con validaciones (mínimo 2 caracteres) y filtros por categoría con "chips" que se pueden quitar individualmente.
 - **Gestión completa de Eventos**: Formulario de inscripción, cancelación con modal de confirmación, y panel de "Mis Inscripciones".
 - **PWA (Progressive Web App)**: La aplicación es instalable, cuenta con un Service Worker para el modo offline y ha sido validada con Lighthouse.
 
